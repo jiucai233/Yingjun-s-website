@@ -30,13 +30,6 @@ cv:
         end_date: 2022
 
     Experience:
-      - company: Agent-Os Lab, Yonsei University
-        position: Research Intern
-        location: Seoul, South Korea
-        start_date: 2026-04
-        end_date: Present
-        summary: Developing Vision-Grounded Speech Repair (VGSR), a framework to mitigate STT errors in robotic task execution by leveraging object-graph and spatial relation inference; currently drafting a research paper for submission.
-
       - company: YBIGTA (Yonsei Big Data Society)
         position: Core Member, Data Engineering Team
         location: Seoul, South Korea
