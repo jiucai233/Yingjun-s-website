@@ -8,12 +8,12 @@ middle_name:
 last_name: Shen
 contact_note: >
   Feel free to reach out via email or connect with me on GitHub.
-description: "Undergraduate researcher in skill-based reinforcement learning and robot learning at Yonsei University."
+description: "Yingjun Shen is an undergraduate researcher in robot learning at Yonsei University: imitation learning on SO-101 arms (ACT, π0.5, SmolVLA), sim-to-real RL, and computer vision."
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Yingjun Shen, Yonsei University, robot learning, imitation learning, SO-101, LeRobot, ACT, SmolVLA, computer vision, Applied Information Engineering
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -97,9 +97,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://jiucai233.github.io/Yingjun-s-website/assets/img/og-image.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -282,6 +282,17 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # Starter demo content: keep it out of search engines.
+  - scope:
+      path: ""
+      type: books
+    values:
+      sitemap: false
+  - scope:
+      path: ""
+      type: teachings
+    values:
+      sitemap: false
 
 sass:
   style: compressed
@@ -320,7 +331,7 @@ jekyll-archives:
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
   books:
-    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+    enabled: [] # starter demo collection; no archive pages
 
 display_tags: ["paper-review", "tutorial", "personal", "机器学习", "随笔"] # these tags will be displayed on the front page of your blog
 display_categories: [] # these categories will be displayed on the front page of your blog
