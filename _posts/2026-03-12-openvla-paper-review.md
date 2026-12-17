@@ -24,7 +24,7 @@ OpenVLA proved that even a **7B model**, with the right data mixture and vision 
 
 The vision encoder consists of two complementary modules:
 
-- **DinoV2** — Provides precise object shape and depth information. Without it, the robot knows *what* the object is but cannot grasp it precisely.
+- **DinoV2** — Provides precise object shape and depth information. Without it, the robot knows _what_ the object is but cannot grasp it precisely.
 - **SigLIP** — Combines object recognition with semantic/language alignment. Without it, the robot knows the object's shape and depth but cannot relate it to a language prompt.
 
 ```python
@@ -50,6 +50,7 @@ class ActionTokenizer:
 ```
 
 Three steps:
+
 1. **Initialize bins** — `np.linspace` creates 256 uniform bins across the action range
 2. **Clip and normalize** — Ensure values fall within the tokenizer's vocabulary range
 3. **Discretize** — `np.digitize` converts continuous actions to bin indices
@@ -61,8 +62,8 @@ The reverse mapping (token → action) uses bin centers:
 ```python
 def decode_token_ids_to_actions(self, action_token_ids):
     discretized_actions = self.tokenizer.vocab_size - action_token_ids
-    discretized_actions = np.clip(discretized_actions - 1, 
-                                   a_min=0, 
+    discretized_actions = np.clip(discretized_actions - 1,
+                                   a_min=0,
                                    a_max=self.bin_centers.shape[0] - 1)
     return self.bin_centers[discretized_actions]
 ```
