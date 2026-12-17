@@ -13,7 +13,7 @@
     <span class="n">labels</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">loss</span> <span class="o">=</span> <span class="n">outputs</span><span class="p">.</span><span class="n">loss</span>
-</code></pre></div></div> <h3 id="goal-image-diffusion--mse">Goal Image Diffusion — MSE</h3> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">model_pred</span> <span class="o">=</span> <span class="nf">unet</span><span class="p">(</span><span class="n">concatenated_noisy_latents</span><span class="p">,</span> <span class="n">timesteps</span><span class="p">,</span> 
+</code></pre></div></div> <h3 id="goal-image-diffusion--mse">Goal Image Diffusion — MSE</h3> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">model_pred</span> <span class="o">=</span> <span class="nf">unet</span><span class="p">(</span><span class="n">concatenated_noisy_latents</span><span class="p">,</span> <span class="n">timesteps</span><span class="p">,</span>
                   <span class="n">encoder_hidden_states</span><span class="p">).</span><span class="n">sample</span>
 <span class="n">loss</span> <span class="o">=</span> <span class="n">F</span><span class="p">.</span><span class="nf">mse_loss</span><span class="p">(</span><span class="n">model_pred</span><span class="p">.</span><span class="nf">float</span><span class="p">(),</span> <span class="n">target</span><span class="p">.</span><span class="nf">float</span><span class="p">(),</span> <span class="n">reduction</span><span class="o">=</span><span class="sh">"</span><span class="s">mean</span><span class="sh">"</span><span class="p">)</span>
 </code></pre></div></div> <h3 id="goal-point-cloud-diffusion--mse">Goal Point Cloud Diffusion — MSE</h3> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">noise_pred</span> <span class="o">=</span> <span class="nf">model</span><span class="p">(</span><span class="n">noisy_pointcloud</span><span class="p">,</span> <span class="n">timesteps</span><span class="p">,</span> <span class="n">pointcloud</span><span class="p">,</span> <span class="n">texts</span><span class="o">=</span><span class="n">text</span><span class="p">)</span>
@@ -104,24 +104,24 @@ ninja.data = [{
           section: "News",},{id: "news-elected-as-president-of-the-yonsei-glc-foreign-student-council-and-yscssa-for-2025-sparkles",
           title: 'Elected as **President** of the Yonsei GLC Foreign Student Council and YSCSSA for...',
           description: "",
-          section: "News",},{id: "projects-food-detection-by-yolo",
-          title: 'Food Detection by YOLO',
-          description: "Food detection system for delivery services using YOLOv8 nano — custom dataset built from enterprise CCTV footage, with a full data pipeline I designed end-to-end",
+          section: "News",},{id: "projects-real-time-detection-for-kitchen-operations",
+          title: 'Real-Time Detection for Kitchen Operations',
+          description: "YOLOv8n detection and ByteTrack tracking on on-site CCTV for an AI-operated delivery kitchen (Blitz Dynamics) — industry collaboration via Yonsei DSL; I led the end-to-end pipeline",
           section: "Projects",handler: () => {
               window.location.href = "/Yingjun-s-website/projects/1-food-detection-by-yolo/";
-            },},{id: "projects-conditional-eyebrow-image-generation",
-          title: 'Conditional Eyebrow Image Generation',
-          description: "Celebrity-style eyebrow transfer using Stable Diffusion with LoRA adapters, BiSeNet face parsing, and LaMa inpainting",
+            },},{id: "projects-celebfit-conditional-image-generation-with-spatial-control",
+          title: 'Celebfit: Conditional Image Generation with Spatial Control',
+          description: "Celebrity-style eyebrow transfer using Stable Diffusion with LoRA adapters, BiSeNet face parsing, and LaMa inpainting — industry collaboration with a professor-founded startup via Yonsei DSL",
           section: "Projects",handler: () => {
               window.location.href = "/Yingjun-s-website/projects/2-conditional-image-generation/";
             },},{id: "projects-transparent-audit-smart-receipt-audit-system",
           title: 'Transparent-Audit: Smart Receipt Audit System',
-          description: "Automated receipt audit pipeline using PaddleOCR, RAG with ChromaDB, and LLM-based compliance reasoning",
+          description: "Automated receipt audit pipeline using PaddleOCR, RAG with ChromaDB, and LLM-based compliance reasoning, served through FastAPI and Docker — led a 4-person team",
           section: "Projects",handler: () => {
               window.location.href = "/Yingjun-s-website/projects/3-transparent-audit/";
             },},{id: "projects-scope-slice-consistent-pet-reconstruction-with-2d-bbdm",
           title: 'SCOPE: Slice-Consistent PET Reconstruction with 2D BBDM',
-          description: "Medical image reconstruction addressing noise and slice inconsistency in PET imaging using 2D Bilateral Boundary Diffusion Models",
+          description: "Medical image reconstruction addressing noise and slice inconsistency in PET imaging using 2D Brownian Bridge Diffusion Models",
           section: "Projects",handler: () => {
               window.location.href = "/Yingjun-s-website/projects/4-scope-pet-reconstruction/";
             },},{id: "projects-robo404-robotic-control-pipeline",
@@ -129,11 +129,26 @@ ninja.data = [{
           description: "Jetson-based line-following robot combining a SAC-trained control policy with a real-time YOLO/TensorRT traffic-light perception loop in ROS2",
           section: "Projects",handler: () => {
               window.location.href = "/Yingjun-s-website/projects/5-robo404-robotic-control-pipeline/";
-            },},{id: "projects-departmental-official-website-development",
-          title: 'Departmental Official Website Development',
-          description: "Full-stack department website built with Next.js/React, featuring CRUD content management and vector-based search",
+            },},{id: "projects-departmental-official-website-hybrid-search-and-content-backend",
+          title: 'Departmental Official Website: Hybrid Search and Content Backend',
+          description: "Bilingual (KO/EN) department website with a hybrid search engine — multilingual-e5 embeddings fused with MySQL full-text search via Reciprocal Rank Fusion",
           section: "Projects",handler: () => {
               window.location.href = "/Yingjun-s-website/projects/6-departmental-website/";
+            },},{id: "projects-so-101-putting-earbuds-back-in-the-case",
+          title: 'SO-101: Putting Earbuds Back in the Case',
+          description: "Real-robot imitation learning on a low-cost 6-DoF arm — ACT vs SmolVLA vs Diffusion Policy vs π0.5, 83 demos, 160 evaluated rollouts",
+          section: "Projects",handler: () => {
+              window.location.href = "/Yingjun-s-website/projects/7-so101-earbuds/";
+            },},{id: "projects-so-101-snack-feeding-with-act",
+          title: 'SO-101 Snack Feeding with ACT',
+          description: "An SO-101 arm picks up a snack and brings it to a seated person&#39;s mouth, fully autonomously — teleop data, ACT training, and deployment in the RIO framework",
+          section: "Projects",handler: () => {
+              window.location.href = "/Yingjun-s-website/projects/8-so101-feeding/";
+            },},{id: "projects-brainconnect-mcp-server",
+          title: 'BrainConnect MCP Server',
+          description: "Sole author of the MCP server that lets ChatGPT and Claude drive expert search and interview scheduling on BrainConnect — contract development, shipped and live",
+          section: "Projects",handler: () => {
+              window.location.href = "/Yingjun-s-website/projects/9-brainconnect-mcp/";
             },},{id: "teachings-data-science-fundamentals",
           title: 'Data Science Fundamentals',
           description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
