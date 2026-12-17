@@ -1,4 +1,21 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Paper Review: SkiMo — Skip-Frame Model-Based RL for Generalizable Robotic Manipulation | Yingjun Shen </title> <meta name="author" content="Yingjun Shen"> <meta name="description" content="An in-depth review of SkiMo's skip-frame model-based reinforcement learning — skill extraction (VAE), skill dynamics, state reconstruction, skill prior, and downstream planning with TD-MPC."> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Paper Review: SkiMo — Skip-Frame Model-Based RL for Generalizable Robotic Manipulation | Yingjun Shen </title> <meta name="author" content="Yingjun Shen"> <meta name="description" content="An in-depth review of SkiMo's skip-frame model-based reinforcement learning — skill extraction (VAE), skill dynamics, state reconstruction, skill prior, and downstream planning with TD-MPC."> <meta name="keywords" content="Yingjun Shen, Yonsei University, robot learning, imitation learning, SO-101, LeRobot, ACT, SmolVLA, computer vision, Applied Information Engineering"> <meta property="og:site_name" content="Yingjun Shen"> <meta property="og:type" content="article"> <meta property="og:title" content="Yingjun Shen | Paper Review: SkiMo — Skip-Frame Model-Based RL for Generalizable Robotic Manipulation"> <meta property="og:url" content="https://jiucai233.github.io/Yingjun-s-website/blog/2026/skimo-paper-review/"> <meta property="og:description" content="An in-depth review of SkiMo's skip-frame model-based reinforcement learning — skill extraction (VAE), skill dynamics, state reconstruction, skill prior, and downstream planning with TD-MPC."> <meta property="og:image" content="https://jiucai233.github.io/Yingjun-s-website/assets/img/og-image.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Paper Review: SkiMo — Skip-Frame Model-Based RL for Generalizable Robotic Manipulation"> <meta name="twitter:description" content="An in-depth review of SkiMo's skip-frame model-based reinforcement learning — skill extraction (VAE), skill dynamics, state reconstruction, skill prior, and downstream planning with TD-MPC."> <meta name="twitter:image" content="https://jiucai233.github.io/Yingjun-s-website/assets/img/og-image.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Yingjun Shen"
+        },
+        "url": "https://jiucai233.github.io/Yingjun-s-website/blog/2026/skimo-paper-review/",
+        "@type": "BlogPosting",
+        "description": "An in-depth review of SkiMo's skip-frame model-based reinforcement learning — skill extraction (VAE), skill dynamics, state reconstruction, skill prior, and downstream planning with TD-MPC.",
+        "headline": "Paper Review: SkiMo — Skip-Frame Model-Based RL for Generalizable Robotic Manipulation",
+        
+        "sameAs": [null,"https://github.com/jiucai233"],
+        
+        "name": "Yingjun Shen",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
   :root {
     --max-content-width: 930px;
   }
@@ -24,21 +41,21 @@ ninja.data = [{
     },
   },{id: "nav-blog",
           title: "blog",
-          description: "",
+          description: "Paper reviews on vision-language-action models and robot learning by Yingjun Shen.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/Yingjun-s-website/blog/";
           },
         },{id: "nav-projects",
           title: "projects",
-          description: "Projects in AI, data science, and web development.",
+          description: "Projects by Yingjun Shen in robot learning (SO-101 imitation learning, sim-to-real RL), computer vision, and production ML systems.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/Yingjun-s-website/projects/";
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "",
+          description: "CV of Yingjun Shen: robot learning researcher at Yonsei University. Experience, projects, education and skills.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/Yingjun-s-website/cv/";
