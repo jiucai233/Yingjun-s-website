@@ -2,7 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Projects in AI, data science, and web development.
+description: "Projects by Yingjun Shen in robot learning (SO-101 imitation learning, sim-to-real RL), computer vision, and production ML systems."
 nav: true
 nav_order: 3
 display_categories: [robot-learning, cv, other]
