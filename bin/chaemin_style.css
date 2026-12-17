@@ -1,62 +1,100 @@
 /* latin-ext */
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: italic;
   font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAUi-qNiXg7eU0.woff2) format('woff2');
+  src:
+    local("Lato Italic"),
+    local("Lato-Italic"),
+    url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAUi-qNiXg7eU0.woff2) format("woff2");
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: italic;
   font-weight: 400;
-  src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src:
+    local("Lato Italic"),
+    local("Lato-Italic"),
+    url(https://fonts.gstatic.com/s/lato/v15/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: italic;
   font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_FQftx9897sxZ.woff2) format('woff2');
+  src:
+    local("Lato Bold Italic"),
+    local("Lato-BoldItalic"),
+    url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_FQftx9897sxZ.woff2) format("woff2");
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: italic;
   font-weight: 700;
-  src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_Gwftx9897g.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src:
+    local("Lato Bold Italic"),
+    local("Lato-BoldItalic"),
+    url(https://fonts.gstatic.com/s/lato/v15/S6u_w4BMUTPHjxsI5wq_Gwftx9897g.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: normal;
   font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjxAwXiWtFCfQ7A.woff2) format('woff2');
+  src:
+    local("Lato Regular"),
+    local("Lato-Regular"),
+    url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjxAwXiWtFCfQ7A.woff2) format("woff2");
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: normal;
   font-weight: 400;
-  src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src:
+    local("Lato Regular"),
+    local("Lato-Regular"),
+    url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: normal;
   font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwaPGQ3q5d0N7w.woff2) format('woff2');
+  src:
+    local("Lato Bold"),
+    local("Lato-Bold"),
+    url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwaPGQ3q5d0N7w.woff2) format("woff2");
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Lato';
+  font-family: "Lato";
   font-style: normal;
   font-weight: 700;
-  src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src:
+    local("Lato Bold"),
+    local("Lato-Bold"),
+    url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 :root {
   --bg: #f5f9fd;
@@ -70,10 +108,12 @@
   --accent-light: #e8eef5;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family: 'DM Sans', Verdana, Helvetica, sans-serif;
+  font-family: "DM Sans", Verdana, Helvetica, sans-serif;
   font-size: 14px;
   line-height: 1.7;
   color: var(--text-primary);
@@ -92,7 +132,7 @@ a:hover {
 }
 
 strong {
-  font-family: 'DM Sans', Verdana, Helvetica, sans-serif;
+  font-family: "DM Sans", Verdana, Helvetica, sans-serif;
   font-size: 14px;
 }
 
@@ -131,7 +171,7 @@ body {
 }
 
 .nav-name {
-  font-family: 'DM Sans', Verdana, Helvetica, sans-serif;
+  font-family: "DM Sans", Verdana, Helvetica, sans-serif;
   font-size: 17px;
   font-weight: 700;
   color: var(--text-primary);
@@ -153,7 +193,9 @@ body {
   transition: color 0.15s;
 }
 
-.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover {
+  color: var(--accent);
+}
 
 /* Hero */
 .hero {
@@ -165,7 +207,7 @@ body {
 }
 
 .hero-name {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: "EB Garamond", Georgia, serif;
   font-size: 40px;
   font-weight: 500;
   line-height: 1.1;
@@ -197,7 +239,9 @@ body {
   transition: border-color 0.15s;
 }
 
-.hero-bio a:hover { border-bottom-color: var(--accent); }
+.hero-bio a:hover {
+  border-bottom-color: var(--accent);
+}
 
 .hero-interests {
   display: flex;
@@ -234,7 +278,9 @@ body {
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
 .contact-link:hover {
@@ -288,7 +334,9 @@ section {
   line-height: 1.6;
 }
 
-.list-item:last-child { border-bottom: none; }
+.list-item:last-child {
+  border-bottom: none;
+}
 
 .list-item-year {
   font-size: 12px;
@@ -317,7 +365,9 @@ section {
   transition: border-color 0.15s;
 }
 
-.list-item-desc a:hover { border-bottom-color: var(--accent); }
+.list-item-desc a:hover {
+  border-bottom-color: var(--accent);
+}
 
 /* Education */
 .edu-item {
@@ -329,7 +379,9 @@ section {
   align-items: center;
 }
 
-.edu-item:last-child { border-bottom: none; }
+.edu-item:last-child {
+  border-bottom: none;
+}
 
 .edu-logo {
   width: 100%;
@@ -368,7 +420,9 @@ section {
   align-items: start;
 }
 
-.project-item:last-child { border-bottom: none; }
+.project-item:last-child {
+  border-bottom: none;
+}
 
 .project-thumb {
   width: 100%;
@@ -417,7 +471,9 @@ section {
   transition: border-color 0.15s;
 }
 
-.project-note a:hover { border-bottom-color: var(--accent); }
+.project-note a:hover {
+  border-bottom-color: var(--accent);
+}
 
 /* Footer */
 footer {
@@ -437,7 +493,9 @@ footer a {
   border-bottom: 1px solid var(--border);
 }
 
-footer a:hover { color: var(--text-secondary); }
+footer a:hover {
+  color: var(--text-secondary);
+}
 
 /* spaced-row (from style2.css) */
 .spaced-row {
@@ -451,10 +509,24 @@ span.highlight {
 
 /* Responsive */
 @media (max-width: 600px) {
-  .hero { grid-template-columns: 1fr; gap: 32px; }
-  .hero-photo { order: -1; max-width: 140px; }
-  .hero-name { font-size: 30px; }
-  .project-item { grid-template-columns: 1fr; }
-  .edu-item { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero-photo {
+    order: -1;
+    max-width: 140px;
+  }
+  .hero-name {
+    font-size: 30px;
+  }
+  .project-item {
+    grid-template-columns: 1fr;
+  }
+  .edu-item {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
 }

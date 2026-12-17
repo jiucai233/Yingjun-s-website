@@ -28,13 +28,13 @@ When generating image captions, the authors introduced special **interaction tok
 <obj> a chocolate bar </obj> [loc tokens] on the table
 ```
 
-| Token | Purpose |
-|-------|---------|
-| `<obj>` `</obj>` | Enclose the object name |
-| `<loc0-255>` | Ground referred objects in space |
-| `<scene>` `</scene>` | Enclose embeddings of a static scene |
-| `<aloc0-255>`, `<arot0-255>` | Robot location and rotation control |
-| `<gripper0/1>` | Gripper open/close |
+| Token                        | Purpose                              |
+| ---------------------------- | ------------------------------------ |
+| `<obj>` `</obj>`             | Enclose the object name              |
+| `<loc0-255>`                 | Ground referred objects in space     |
+| `<scene>` `</scene>`         | Enclose embeddings of a static scene |
+| `<aloc0-255>`, `<arot0-255>` | Robot location and rotation control  |
+| `<gripper0/1>`               | Gripper open/close                   |
 
 All tokens here are **discrete**, which means in practice this model may not be directly applicable to industrial scenarios requiring continuous control precision.
 
@@ -62,7 +62,7 @@ loss = outputs.loss
 ### Goal Image Diffusion — MSE
 
 ```python
-model_pred = unet(concatenated_noisy_latents, timesteps, 
+model_pred = unet(concatenated_noisy_latents, timesteps,
                   encoder_hidden_states).sample
 loss = F.mse_loss(model_pred.float(), target.float(), reduction="mean")
 ```
@@ -94,4 +94,4 @@ The pattern: Q-Former handles **image → text**, the projector handles **text �
 
 **Future direction.** The entire system is built on pre-trained modules stitched together. With recent breakthroughs in diffusion transformers (DiT), combining these separate modules into a **single model with a unified objective** seems like the natural next step — and would address the latency problem.
 
-**The fundamental question:** Does 3D-VLA need to be better at *accuracy* or *response frequency*? Is it too redundant for a VLA model to process full 3D representations when a well-designed 2D system (like OpenVLA) already achieves decent generalization?
+**The fundamental question:** Does 3D-VLA need to be better at _accuracy_ or _response frequency_? Is it too redundant for a VLA model to process full 3D representations when a well-designed 2D system (like OpenVLA) already achieves decent generalization?

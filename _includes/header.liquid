@@ -53,34 +53,34 @@
           </li>
 
           {% if site.search_enabled %}
-          <!-- Search -->
-          <li class="nav-item">
-            <button id="search-toggle" type="button" title="Search" aria-label="Open search">
-              <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
-            </button>
-          </li>
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search" aria-label="Open search">
+                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
+              </button>
+            </li>
           {% endif %}
 
           {% if site.enable_darkmode %}
-          <!-- Toggle theme mode -->
-          <li class="toggle-container">
-            <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
-              <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-              <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-              <i class="fa-solid fa-sun" id="light-toggle-light"></i>
-            </button>
-          </li>
+            <!-- Toggle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              </button>
+            </li>
           {% endif %}
         </ul>
       </div>
     </div>
   </nav>
   {% if site.enable_progressbar %}
-  <!-- Scrolling Progress Bar -->
-  <progress id="progress" value="0">
-    <div class="progress-container">
-      <span class="progress-bar"></span>
-    </div>
-  </progress>
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
   {% endif %}
 </header>

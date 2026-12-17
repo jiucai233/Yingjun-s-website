@@ -37,7 +37,7 @@ $$
 \mathcal{L}_{\text{REC}} = \underbrace{\lambda_O \Vert s_{iH} - O_\theta(E_\psi(s_{iH})) \Vert_2^2}_{\text{Observation reconstruction}} + \underbrace{\lambda_L \Vert D_\psi(\hat{h}_{iH}, z_{iH}) - E_{\psi^-}(s_{(i+1)H}) \Vert_2^2}_{\text{Latent state consistency}}
 $$
 
-_Observation is the current state and the output of the skill dynamics model is the future state; hence, $$s_{iH}$$ is used in the observation term and $$s_{(i+1)H}$$ is used in the latent state term._
+_Observation is the current state and the output of the skill dynamics model is the future state; hence, $$s_{iH}$$ is used in the observation term and $$s_{(i+1)H}$$ is used in the latent state term.\_
 
 **③ Skill Prior**
 
@@ -45,7 +45,7 @@ $$
 \mathcal{L}_{\text{SP}} = \mathbb{E} \left[ \lambda_{\text{SP}} \cdot \text{KL} \Big( \text{sg}(q_\theta(z|(s, a)_{0:H-1})) \;\Big\Vert\; p_\theta(z|s_0) \Big) \right]
 $$
 
-_In this stage, we are extracting the prior from the encoder. The student policy $$p_\theta$$ learns knowledge from the encoder $$q_\theta$$. To prevent the encoder from shifting during alignment, a stop-gradient ($$\text{sg}$$) is applied to restrict the $$q_{\theta}$$ term._
+_In this stage, we are extracting the prior from the encoder. The student policy $$p_\theta$$ learns knowledge from the encoder $$q_\theta$$. To prevent the encoder from shifting during alignment, a stop-gradient ($$\text{sg}$$) is applied to restrict the $$q_{\theta}$$ term.\_
 
 The total loss is trained **jointly** ($$\mathcal{L} = \mathcal{L}_{\text{VAE}} + \mathcal{L}_{\text{REC}} + \mathcal{L}_{\text{SP}}$$). _We want the latent space to keep all the dimensional features aligned. If trained separately, the space optimized purely for action decoding ($$\mathcal{L}_{\text{VAE}}$$) might not be structured smoothly enough for the dynamics model to accurately predict the physical future ($$\mathcal{L}_{\text{REC}}$$)._
 
@@ -82,6 +82,6 @@ $$
 \mathcal{L}_{\text{RL}} = \mathbb{E} \left[ - Q_\varphi(\hat{h}_t, \pi_\varphi(\text{sg}(\hat{h}_t))) + \alpha \cdot \text{KL} \Big( \pi_\varphi(z_t|\text{sg}(\hat{h}_t)) \;\Big\Vert\; p_\theta(z_t|s_t) \Big) \right]
 $$
 
-_The actor target is slightly modified from the original entropy-based SAC objective to use a KL divergence term. The prior $$p_\theta$$ here ensures the selected actions conform to physical rules._
+_The actor target is slightly modified from the original entropy-based SAC objective to use a KL divergence term. The prior $$p_\theta$$ here ensures the selected actions conform to physical rules.\_
 
 We apply a stop-gradient ($$\text{sg}$$) to the imagined state $$\hat{h}_t$$ here to **protect the physical rules** learned during Phase 1 pre-training inside the model's dynamics brain. Without it, the policy gradients would cause the physics rule representations to shift, leading the KL term to diverge.
