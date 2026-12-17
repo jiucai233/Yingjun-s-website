@@ -1,25 +1,30 @@
 ---
 layout: page
-title: Departmental Official Website Development
-description: Full-stack department website built with Next.js/React, featuring CRUD content management and vector-based search
-importance: 7
-category: work
+title: "Departmental Official Website: Hybrid Search and Content Backend"
+description: Bilingual (KO/EN) department website with a hybrid search engine — multilingual-e5 embeddings fused with MySQL full-text search via Reciprocal Rank Fusion
+importance: 9
+category: other
+short_title: "Department Website"
+tags: ["Next.js", "Hybrid search", "MySQL"]
+card_icon: "fa-solid fa-building-columns"
 ---
 
 ## Background
 
-Full-stack development of the official website for the department, covering both the site architecture and its ongoing deployment.
+Full-stack development of the department's official website (2025 – 2026): a Next.js frontend with a Node.js / MySQL backend, covering content management, search and deployment.
 
-## Features
+## Hybrid Search
 
-- **CRUD Content Management:** Implemented full create/read/update/delete workflows for department content.
-- **Vector-Based Search:** Built semantic search capabilities so users can find content beyond exact keyword matches.
-- **CI/CD Deployment:** Managed deployment via PM2, ensuring service stability and operational scalability.
+- **Bilingual (Korean / English) search** that fuses two rankers with **Reciprocal Rank Fusion**:
+  - semantic search with on-device **multilingual-e5** embeddings;
+  - keyword search with **MySQL ngram FULLTEXT** indexes.
+- A **Puppeteer crawler** renders the single-page-app routes and feeds them into the index, so dynamically rendered pages are searchable too.
 
-## My Contributions
-- Architected the high-performance website end-to-end using Next.js and React.
-- Implemented CRUD features and the vector-search backend.
-- Set up and maintained the PM2-based CI/CD deployment pipeline.
+## Content Backend & Deployment
+
+- **CRUD content management** for department posts and pages.
+- **Deployment** managed with PM2 for service stability.
 
 ## Tech Stack
-**Next.js · React · PM2**
+
+**Next.js · React · Node.js · MySQL · multilingual-e5 · Puppeteer · PM2**

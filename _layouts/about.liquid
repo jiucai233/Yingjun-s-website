@@ -2,14 +2,17 @@
 layout: default
 ---
 <div class="post about-page">
-  <!-- ======================================================
-       HERO SECTION
-       ====================================================== -->
+  <!--
+    ======================================================
+    HERO SECTION
+    ======================================================
+  -->
   <div class="portfolio-hero">
     <div class="portfolio-hero-text">
       <h1 class="portfolio-name">
         {% if site.title == 'blank' %}
-          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}
+          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+          {{ site.last_name }}
         {% else %}
           {{ site.title }}
         {% endif %}
@@ -22,49 +25,48 @@ layout: default
 
       <!-- Interest Chips -->
       <div class="interest-chips">
-        <span class="interest-chip">Reinforcement Learning</span>
         <span class="interest-chip">Robot Learning</span>
-        <span class="interest-chip">Robotics</span>
+        <span class="interest-chip">Imitation Learning</span>
+        <span class="interest-chip">Computer Vision</span>
       </div>
 
       <!-- Contact Links -->
       <div class="portfolio-contact-links">
         {% if site.data.socials.email %}
-        <a class="portfolio-contact-link" href="mailto:{{ site.data.socials.email | encode_email }}">
-          <i class="fa-solid fa-envelope"></i> Email
-        </a>
+          <a class="portfolio-contact-link" href="mailto:{{ site.data.socials.email | encode_email }}">
+            <i class="fa-solid fa-envelope"></i> Email
+          </a>
         {% endif %}
-        <a class="portfolio-contact-link" href="{{ '/cv/' | relative_url }}">
-          <i class="fa-solid fa-file-lines"></i> CV
-        </a>
+        <a class="portfolio-contact-link" href="{{ '/cv/' | relative_url }}"> <i class="fa-solid fa-file-lines"></i> CV </a>
         {% if site.data.socials.github_username %}
-        <a class="portfolio-contact-link" href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener">
-          <i class="fa-brands fa-github"></i> GitHub
-        </a>
+          <a class="portfolio-contact-link" href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
         {% endif %}
       </div>
     </div>
 
     {% if page.profile %}
-    <div class="portfolio-hero-photo">
-      {% if page.profile.image %}
-        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-        {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
-        {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw"{% endcapture %}
-        {%
-          include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-          cache_bust=true
-        %}
-      {% endif %}
-    </div>
+      <div class="portfolio-hero-photo">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw"{% endcapture %}
+          {%
+            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
+            cache_bust=true
+          %}
+        {% endif %}
+      </div>
     {% endif %}
   </div>
 
   <article class="about-sections">
-
-    <!-- ======================================================
-         EDUCATION SECTION
-         ====================================================== -->
+    <!--
+      ======================================================
+      EDUCATION SECTION
+      ======================================================
+    -->
     <section id="education" class="portfolio-section">
       <p class="portfolio-section-label">Education</p>
       <div class="portfolio-edu-item">
@@ -73,54 +75,103 @@ layout: default
         </div>
         <div class="portfolio-edu-info">
           <span class="portfolio-edu-name">Yonsei University, Seoul, South Korea</span>
-          <span class="portfolio-edu-period">2022 – 2027</span>
+          <span class="portfolio-edu-period">Sep 2022 – Aug 2027</span>
           <span class="portfolio-edu-desc">
-            B.E. in Applied Information Engineering (GPA 3.83/4.3)<br>
+            B.E. in Applied Information Engineering (GPA 3.83/4.3, 96.0/100)<br>
             Focus: Data Science &amp; Machine Learning<br>
-            Yonsei Merit-Based Scholarship (2023–2025)
+            Yonsei Merit-Based Scholarship (2023, 2025)
           </span>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================
-         PROJECTS SECTION
-         ====================================================== -->
+    <!--
+      ======================================================
+      PROJECTS SECTION
+      ======================================================
+    -->
     <section id="projects" class="portfolio-section">
       <p class="portfolio-section-label">Projects</p>
-      <div class="portfolio-projects-list">
-        {% assign sorted_projects = site.projects | sort: "importance" %}
-        {% for project in sorted_projects %}
-          <div class="portfolio-project-item">
-            {% if project.img %}
-            <img class="portfolio-project-thumb"
-                 src="{{ project.img | relative_url }}"
-                 alt="{{ project.title }}" />
-            {% else %}
-            <div class="portfolio-project-thumb portfolio-project-thumb-placeholder">
-              <i class="fa-solid fa-code"></i>
+      {% assign pj_groups = 'robot-learning|Robot Learning,cv|Computer Vision,other|Other' | split: ',' %}
+      {% for pj_group in pj_groups %}
+        {% assign pj_key = pj_group | split: '|' | first %}
+        {% assign pj_label = pj_group | split: '|' | last %}
+        {% assign pj_items = site.projects | where: 'category', pj_key | sort: 'importance' %}
+        {% if pj_items.size > 0 %}
+          <div class="pj-row" data-pj-row>
+            <div class="pj-row-head">
+              <h3 class="pj-row-title">
+                {{ pj_label -}}
+                <span class="pj-row-count">{{ pj_items.size }}</span>
+              </h3>
+              <div class="pj-row-nav">
+                <button type="button" class="pj-nav" data-pj-dir="-1" aria-label="Scroll {{ pj_label }} left">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" class="pj-nav" data-pj-dir="1" aria-label="Scroll {{ pj_label }} right">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
             </div>
-            {% endif %}
-            <div class="portfolio-project-body">
-              <a class="portfolio-project-title" href="{{ project.url | relative_url }}">{{ project.title }}</a>
-              {% if project.github %}
-              <a class="portfolio-project-github" href="{{ project.github }}" target="_blank" rel="noopener" aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
-              </a>
-              {% endif %}
-              <p class="portfolio-project-desc">{{ project.description }}</p>
-              {% if project.category %}
-              <span class="portfolio-project-badge badge-{{ project.category }}">{{ project.category }}</span>
-              {% endif %}
+            <div class="pj-track" role="list" tabindex="0" aria-label="{{ pj_label }} projects">
+              {% for project in pj_items %}
+                {% assign pj_url = project.redirect | default: project.url | relative_url %}
+                <article class="pj-card" role="listitem">
+                  <div class="pj-card-inner">
+                    <div class="pj-media">
+                      {% assign pj_img = project.card_img | default: project.img %}
+                      {% if pj_img %}
+                        <img
+                          src="{{ pj_img | relative_url }}"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          style="object-position: {{ project.cover_pos | default: '50% 50%' }}"
+                        >
+                      {% else %}
+                        <div class="pj-media-empty"><i class="{{ project.card_icon | default: 'fa-solid fa-code' }}"></i></div>
+                      {% endif %}
+                      {% if project.preview %}
+                        <video muted loop playsinline preload="none" data-src="{{ project.preview | relative_url }}" aria-hidden="true"></video>
+                        <span class="pj-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                      {% endif %}
+                      {% if project.stat %}
+                        <span class="pj-stat"
+                          ><b>{{ project.stat }}</b> {{ project.stat_label -}}
+                        </span>
+                      {% endif %}
+                    </div>
+                    <div class="pj-body">
+                      <h4 class="pj-title">{{ project.short_title | default: project.title }}</h4>
+                      {% if project.tags %}
+                        <ul class="pj-tags">
+                          {% for t in project.tags %}
+                            <li>{{ t }}</li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </div>
+                    <span class="pj-glare" aria-hidden="true"></span>
+                  </div>
+                  <a class="pj-link" href="{{ pj_url }}" aria-label="{{ project.title }}"></a>
+                  {% if project.github %}
+                    <a class="pj-gh" href="{{ project.github }}" target="_blank" rel="noopener" aria-label="{{ project.title }} on GitHub"
+                      ><i class="fa-brands fa-github"></i
+                    ></a>
+                  {% endif %}
+                </article>
+              {% endfor %}
             </div>
           </div>
-        {% endfor %}
-      </div>
+        {% endif %}
+      {% endfor %}
     </section>
 
-    <!-- ======================================================
-         HONORS & AWARDS SECTION
-         ====================================================== -->
+    <!--
+      ======================================================
+      HONORS & AWARDS SECTION
+      ======================================================
+    -->
     <section id="honors" class="portfolio-section">
       <p class="portfolio-section-label">Honors &amp; Awards</p>
       <div class="portfolio-list-items">
@@ -132,10 +183,12 @@ layout: default
         <div class="portfolio-list-item">
           <span class="portfolio-list-year">2026</span>
           <span class="portfolio-list-title">Special Award, 2026 SKYSH Hackathon</span>
-          <span class="portfolio-list-desc">Awarded at the 5-university coalition hackathon (SNU, Korea Univ, Yonsei Univ, Sungkyunkwan Univ, Hanyang Univ).</span>
+          <span class="portfolio-list-desc"
+            >Awarded at the 5-university coalition hackathon (SNU, Korea Univ, Yonsei Univ, Sungkyunkwan Univ, Hanyang Univ).</span
+          >
         </div>
         <div class="portfolio-list-item">
-          <span class="portfolio-list-year">2023–2025</span>
+          <span class="portfolio-list-year">2023, 2025</span>
           <span class="portfolio-list-title">Yonsei University Merit-Based Scholarship</span>
           <span class="portfolio-list-desc">Academic tuition scholarship based on merit.</span>
         </div>
@@ -152,9 +205,49 @@ layout: default
       </div>
     </section>
 
-    <!-- ======================================================
-         BLOG / LATEST POSTS SECTION
-         ====================================================== -->
+    <!--
+      ======================================================
+      ACTIVITIES SECTION
+      ======================================================
+    -->
+    <section id="activities" class="portfolio-section">
+      <p class="portfolio-section-label">Activities</p>
+      <div class="portfolio-list-items">
+        <div class="portfolio-list-item">
+          <span class="portfolio-list-year">2026</span>
+          <span class="portfolio-list-title">Contract Developer, BrainConnect (Linkx Co., Ltd.)</span>
+          <span class="portfolio-list-desc">Sole author of the BrainConnect MCP connector, shipped and live.</span>
+        </div>
+        <div class="portfolio-list-item">
+          <span class="portfolio-list-year">2026</span>
+          <span class="portfolio-list-title">Upstage Solar Model Usability Evaluation</span>
+          <span class="portfolio-list-desc">Participant in Upstage's Solar model usability evaluation project (Sep – Oct 2026).</span>
+        </div>
+        <div class="portfolio-list-item">
+          <span class="portfolio-list-year">2025 –</span>
+          <span class="portfolio-list-title">Member, YBIGTA Data Engineering Team</span>
+          <span class="portfolio-list-desc">Yonsei Big Data Society, since Dec 2025.</span>
+        </div>
+        <div class="portfolio-list-item">
+          <span class="portfolio-list-year">2024 –</span>
+          <span class="portfolio-list-title">Member, Data Science Lab (DSL), Yonsei</span>
+          <span class="portfolio-list-desc">Since Mar 2024; industry projects with Blitz Dynamics and Celebfit.</span>
+        </div>
+        <div class="portfolio-list-item">
+          <span class="portfolio-list-year">2025</span>
+          <span class="portfolio-list-title"
+            >President, Yonsei Chinese Scholar and Students' Association &amp; GLC International Students' Association</span
+          >
+          <span class="portfolio-list-desc">Led both associations at the same time; organised a 500-person cultural event.</span>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ======================================================
+      BLOG / LATEST POSTS SECTION
+      ======================================================
+    -->
     <section id="blog" class="portfolio-section">
       <p class="portfolio-section-label">Latest Posts</p>
       {% include latest_posts.liquid %}
@@ -163,30 +256,41 @@ layout: default
       </div>
     </section>
 
-    <!-- ======================================================
-         PHOTOGRAPHY SECTION
-         ====================================================== -->
+    <!--
+      ======================================================
+      PHOTOGRAPHY SECTION
+      ======================================================
+    -->
     <section id="photography" class="portfolio-section">
       <p class="portfolio-section-label">Photography</p>
       <div class="portfolio-photo-grid">
-        {% assign photos = "BukHanSan.jpg,JiangHuaDao.jpg,JiaoLou.jpg,JinDingQiao.jpg,SeokChonHoSuSakura.jpg,TianKongGongYuan.jpg,YonseiAutumn.jpg,Chair.jpg" | split: "," %}
+        {% assign photos = 'BukHanSan.jpg,JiangHuaDao.jpg,JiaoLou.jpg,JinDingQiao.jpg,SeokChonHoSuSakura.jpg,TianKongGongYuan.jpg,YonseiAutumn.jpg,Chair.jpg'
+          | split: ','
+        %}
         {% for photo in photos %}
-          {% assign photo_path = photo | prepend: "assets/img/" | relative_url %}
-          <a class="venobox portfolio-photo-item" href="{{ photo_path }}" data-gall="photography" data-title="{{ photo | remove: '.jpg' | remove: '.png' }}">
-            <img src="{{ photo_path }}" alt="{{ photo | remove: '.jpg' | remove: '.png' }}" loading="lazy" />
+          {% assign photo_path = photo | prepend: 'assets/img/' | relative_url %}
+          <a
+            class="venobox portfolio-photo-item"
+            href="{{ photo_path }}"
+            data-gall="photography"
+            data-title="{{ photo | remove: '.jpg' | remove: '.png' }}"
+          >
+            <img src="{{ photo_path }}" alt="{{ photo | remove: '.jpg' | remove: '.png' }}" loading="lazy">
           </a>
         {% endfor %}
       </div>
     </section>
 
-    <!-- ======================================================
-         SOCIAL ICONS
-         ====================================================== -->
+    <!--
+      ======================================================
+      SOCIAL ICONS
+      ======================================================
+    -->
     {% if page.social %}
-    <div class="social portfolio-social">
-      <div class="contact-icons">{% social_links %}</div>
-      <div class="contact-note">{{ site.contact_note }}</div>
-    </div>
+      <div class="social portfolio-social">
+        <div class="contact-icons">{% social_links %}</div>
+        <div class="contact-note">{{ site.contact_note }}</div>
+      </div>
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
@@ -198,3 +302,98 @@ layout: default
     {% endif %}
   </article>
 </div>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function playPreview(card, on) {
+      var v = card.querySelector('video');
+      if (!v || reduce) return;
+      if (on) {
+        if (!v.src) v.src = v.dataset.src;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+        card.classList.add('is-playing');
+      } else {
+        v.pause();
+        card.classList.remove('is-playing');
+      }
+    }
+
+    document.querySelectorAll('[data-pj-row]').forEach(function (row) {
+      var track = row.querySelector('.pj-track');
+      var prev = row.querySelector('[data-pj-dir="-1"]');
+      var next = row.querySelector('[data-pj-dir="1"]');
+
+      function update() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        var atStart = track.scrollLeft <= 2;
+        var atEnd = track.scrollLeft >= max;
+        row.classList.toggle('at-start', atStart);
+        row.classList.toggle('at-end', atEnd);
+        row.classList.toggle('no-scroll', max <= 0);
+        prev.disabled = atStart;
+        next.disabled = atEnd;
+      }
+      row.querySelectorAll('[data-pj-dir]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = track.querySelector('.pj-card');
+          var step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+          track.scrollBy({ left: step * Number(btn.dataset.pjDir), behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+
+      track.querySelectorAll('.pj-card').forEach(function (card) {
+        var inner = card.querySelector('.pj-card-inner');
+        if (canHover) {
+          card.addEventListener('pointerenter', function () {
+            card.classList.add('is-hover');
+            playPreview(card, true);
+          });
+          card.addEventListener('pointermove', function (e) {
+            if (reduce) return;
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width;
+            var y = (e.clientY - r.top) / r.height;
+            inner.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+            inner.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+            inner.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+            inner.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
+          });
+          card.addEventListener('pointerleave', function () {
+            card.classList.remove('is-hover');
+            inner.style.setProperty('--rx', '0deg');
+            inner.style.setProperty('--ry', '0deg');
+            playPreview(card, false);
+          });
+        }
+        card.addEventListener('focusin', function () {
+          playPreview(card, true);
+        });
+        card.addEventListener('focusout', function () {
+          playPreview(card, false);
+        });
+      });
+
+      // Touch screens: play the clip of the card that is fully in view.
+      if (!canHover && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (en) {
+              playPreview(en.target, en.intersectionRatio >= 0.9);
+            });
+          },
+          { root: null, threshold: [0, 0.9] }
+        );
+        track.querySelectorAll('.pj-card').forEach(function (c) {
+          if (c.querySelector('video')) io.observe(c);
+        });
+      }
+    });
+  })();
+</script>

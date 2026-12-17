@@ -1,16 +1,21 @@
 ---
 layout: page
-title: "Conditional Eyebrow Image Generation"
-description: Celebrity-style eyebrow transfer using Stable Diffusion with LoRA adapters, BiSeNet face parsing, and LaMa inpainting
-importance: 3
-category: research
+title: "Celebfit: Conditional Image Generation with Spatial Control"
+description: Celebrity-style eyebrow transfer using Stable Diffusion with LoRA adapters, BiSeNet face parsing, and LaMa inpainting — industry collaboration with a professor-founded startup via Yonsei DSL
+category: cv
+importance: 4
+short_title: "Celebfit · Eyebrow Style Transfer"
+stat: "0.70"
+stat_label: "CLIP silhouette"
+tags: ["Stable Diffusion", "LoRA", "LaMa"]
+cover_pos: "50% 30%"
 github: https://github.com/jiucai233/ConditionalImageGeneration
 img: assets/img/ConditionalImageGeneration.png
 ---
 
 ## Background
 
-This project builds a system that translates eyebrows in photographs to match specific celebrity styles (Go Youn Jung, Shin Se Kyung, Hong Su Zu). It combines face analysis, image manipulation, and generative modeling into a fully automated pipeline.
+An industry collaboration with a professor-founded startup, run through the **Yonsei Data Science Lab (DSL)**. I built the LoRA training pipeline and the evaluation suite. This project builds a system that translates eyebrows in photographs to match specific celebrity styles (Go Youn Jung, Shin Se Kyung, Hong Su Zu). It combines face analysis, image manipulation, and generative modeling into a fully automated pipeline.
 
 ## Pipeline — 5 Stages
 
