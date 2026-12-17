@@ -1,9 +1,11 @@
 ---
 layout: page
 title: "SCOPE: Slice-Consistent PET Reconstruction with 2D BBDM"
-description: Medical image reconstruction addressing noise and slice inconsistency in PET imaging using 2D Bilateral Boundary Diffusion Models
+description: Medical image reconstruction addressing noise and slice inconsistency in PET imaging using 2D Brownian Bridge Diffusion Models
+category: cv
 importance: 5
-category: research
+short_title: "SCOPE · PET Reconstruction"
+tags: ["Diffusion", "Medical imaging"]
 img: assets/img/SCOPEProject.jpg
 ---
 
@@ -16,29 +18,34 @@ Positron Emission Tomography (PET) scanning is a critical tool in clinical diagn
 
 **SCOPE** (Slice-COnsistent PET rEconstruction) is a method designed to address both problems simultaneously.
 
-## Method — 2D BBDM (Bilateral Boundary Diffusion Model)
+## Method — 2D BBDM (Brownian Bridge Diffusion Model)
 
-SCOPE leverages a **2D Bilateral Boundary Diffusion Model (BBDM)** — a generative diffusion model — for image-to-image translation from low-dose to standard-dose PET.
+SCOPE leverages a **2D Brownian Bridge Diffusion Model (BBDM)** — a generative diffusion model — for image-to-image translation from low-dose to standard-dose PET.
 
-### Key Innovations
+### Key Ideas
 
-**Diffusion-based Denoising**
-Unlike traditional deep learning approaches (U-Net, GAN), diffusion models learn to iteratively denoise images through a Markov chain process, producing high-quality, realistic outputs while preserving structural detail.
+**Brownian Bridge Diffusion**
+Instead of starting from pure noise, a Brownian bridge diffusion process maps the low-dose image directly to its standard-dose counterpart, which suits paired image-to-image translation.
 
-**Bilateral Boundary Constraint**
-The "bilateral boundary" component ensures that reconstructed 2D slices are constrained to remain consistent with their neighboring slices, effectively eliminating inter-slice discontinuities in the 3D reconstructed volume.
+**Slice Consistency**
+Reconstructing 3D volumes slice by slice causes visible jumps between neighbouring slices; SCOPE is built to keep adjacent 2D slices consistent so the 3D volume stays smooth.
 
-**Slice Consistency Enforcement**
-By explicitly modeling the relationship between adjacent PET slices during training, SCOPE achieves visually smooth and clinically meaningful 3D reconstructions — a significant improvement over slice-by-slice processing methods.
+**GAN Baselines**
+The project also includes GAN-based denoising and image-to-image translation baselines for comparison.
 
 ## My Contributions
-- Implemented the 2D BBDM architecture and integrated the bilateral boundary consistency constraint.
+
+Built in the Computer Vision team of the Yonsei Data Science Lab's 2025 Spring modeling project (4 members).
+
+- Worked on the 2D BBDM pipeline for slice-consistent PET reconstruction.
 - Designed and ran experiments on low-dose PET datasets to evaluate reconstruction quality.
 - Evaluated using standard medical imaging metrics (SSIM, PSNR, FID) against baseline denoising models.
 
 ## Results & Impact
+
 - SCOPE produced PET reconstructions with significantly improved slice consistency compared to baseline 2D denoising approaches.
 - The approach demonstrates the potential of diffusion models in clinical medical imaging workflows.
 
 ## Tech Stack
+
 **PyTorch · Diffusion Models · BBDM · Medical Imaging (PET/MRI) · Python · NumPy**

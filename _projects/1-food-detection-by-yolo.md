@@ -1,9 +1,13 @@
 ---
 layout: page
-title: Food Detection by YOLO
-description: Food detection system for delivery services using YOLOv8 nano — custom dataset built from enterprise CCTV footage, with a full data pipeline I designed end-to-end
-importance: 2
-category: work
+title: "Real-Time Detection for Kitchen Operations"
+description: YOLOv8n detection and ByteTrack tracking on on-site CCTV for an AI-operated delivery kitchen (Blitz Dynamics) — industry collaboration via Yonsei DSL; I led the end-to-end pipeline
+category: cv
+importance: 6
+short_title: "Kitchen Detection · Blitz Dynamics"
+stat: "0.92"
+stat_label: "mAP@0.5"
+tags: ["YOLOv8n", "ByteTrack", "Custom dataset"]
 github: https://github.com/jiucai233/DSL13thEnterpriseProject
 img: assets/img/YoloDetection.jpg
 images:
@@ -43,9 +47,11 @@ We compared YOLOv8n, YOLOv8s, and YOLOv8m. **YOLOv8n achieved the best trade-off
 </swiper-container>
 
 ## Results & Impact
-- Achieved **~95% detection accuracy** on real-world food delivery images from surveillance cameras.
-- Effectively automated identification of missing or incorrect food items in customer complaints.
-- Reduced manual complaint-handling workload for the enterprise partner.
+
+- Trained YOLOv8n detectors at three label granularities (4, 9 and 11 classes). The 11-class model (box type × open/closed, plus food type) reached **0.92 mAP@0.5 / 0.71 mAP@0.5:0.95** on held-out frames.
+- Added **ByteTrack** tracking with open → closed state-transition detection to automatically clip packing events from video.
+- Delivered an on-site demo to the partner, an AI-operated delivery-kitchen startup (**Blitz Dynamics**).
 
 ## Tech Stack
-**PyTorch · YOLOv8 · LabelImg · Python · OpenCV**
+
+**PyTorch · YOLOv8 · ByteTrack · LabelImg · Python · OpenCV**

@@ -2,10 +2,9 @@ cv:
   name: Yingjun Shen
   label: Undergraduate Researcher
   email: jiucai@yonsei.ac.kr
-  phone: "+82 10-2713-1677"
   location: Seoul, South Korea
   image: prof_pic.jpg
-  summary: Undergraduate researcher in skill-based reinforcement learning and robot learning at Yonsei University. Experienced in deploying real AI services including YOLO detection, voice assistants, and RAG chatbots. Able to work across Korean, English, and Chinese environments with strong engineering execution.
+  summary: Undergraduate researcher in robot learning at Yonsei University. Trains and deploys manipulation policies on real robots, with imitation learning on SO-101 arms (ACT, π0.5, SmolVLA) and sim-to-real RL on a Jetson-based car. Also ships production ML systems, including an MCP server that lets ChatGPT and Claude use a live expert-network service. Works in Korean, English and Chinese.
 
   social_networks:
     - network: GitHub
@@ -18,9 +17,9 @@ cv:
         location: Seoul, South Korea
         url: https://www.yonsei.ac.kr
         area: Applied Information Engineering
-        studyType: B.E. in Applied Information Engineering (GPA 3.83/4.3)
-        start_date: 2022
-        end_date: 2027
+        studyType: B.E. in Applied Information Engineering (GPA 3.83/4.3, 96.0/100)
+        start_date: 2022-09
+        end_date: 2027-08
 
       - institution: Beijing Foreign Studies University (BFSU) International School
         location: Beijing, China
@@ -30,6 +29,17 @@ cv:
         end_date: 2022
 
     Experience:
+      - company: BrainConnect (Linkx Co., Ltd.)
+        position: Contract Developer — MCP Connector
+        location: Seoul, South Korea
+        start_date: 2026
+        end_date: 2026
+        summary: Contract development. Sole author of the MCP server that lets external LLM clients (ChatGPT, Claude) use BrainConnect's expert network. Shipped and live.
+        highlights:
+          - Built an MCP server exposing 10 tools for expert search and interview scheduling, dispatching in-process to existing route handlers behind an allowlist.
+          - Added confirmation gates so the model cannot confirm an interview or change contact details without user approval; implemented the OAuth 2.1 authorization server.
+          - Batched and cached the LLM profile-enrichment calls, cutting per-profile latency to sub-second.
+
       - company: YBIGTA (Yonsei Big Data Society)
         position: Core Member, Data Engineering Team
         location: Seoul, South Korea
@@ -37,7 +47,7 @@ cv:
         end_date: Present
         summary: Engineering data pipelines, robotic control systems, and MLOps infrastructure for the Data Engineering Team.
         highlights:
-          - "ROBO404++ (Robotic Control Pipeline): Engineered an autonomous navigation simulation using Soft Actor-Critic (SAC); optimized real-time perception by integrating YOLO with ONNX, achieving a streamlined Perception-Control Loop in ROS."
+          - "ROBO404++ (1st Place, 26-1 Conference): Built a Gazebo simulation as a ROS2 RL environment and trained a Soft Actor-Critic line-following policy with domain randomization; deployed YOLOv8 traffic-light detection compiled to TensorRT on a Jetson Nano."
           - "Transparent-Audit System: Designed a scalable backend with FastAPI and LLM integration for high-speed receipt parsing and real-time anomaly detection, complemented by a custom metrics logging pipeline."
           - "MLOps Infrastructure: Orchestrated containerized application deployments using Docker and implemented foundational model serving pipelines within Kubernetes clusters."
 
@@ -63,8 +73,18 @@ cv:
         position: Research Member
         location: Seoul, South Korea
         start_date: 2024-03
-        end_date: 2025-03
-        summary: Developed conditional generative models for custom image synthesis and fine-tuned YOLO architectures for specialized food detection datasets; applied deep learning techniques to medical image segmentation and precision editing algorithms.
+        end_date: Present
+        summary: Industry and research projects in computer vision.
+        highlights:
+          - "Blitz Dynamics (2025): Led the end-to-end pipeline for real-time kitchen detection; the 11-class YOLOv8n model reached 0.92 mAP@0.5 / 0.71 mAP@0.5:0.95, with ByteTrack-based auto-clipping of packing events."
+          - "Celebfit (2026): Built the LoRA training pipeline and evaluation suite for region-targeted Stable Diffusion inpainting, with a professor-founded startup."
+          - "SCOPE (2025): Slice-consistent PET reconstruction with 2D Brownian Bridge Diffusion Models."
+
+      - company: Upstage
+        position: Participant, Solar Model Usability Evaluation
+        location: Seoul, South Korea
+        start_date: 2026-09
+        end_date: 2026-10
 
       - company: Yonsei GLC School Magazine (Discovery)
         position: Chinese & Korean Editor
@@ -74,13 +94,34 @@ cv:
         summary: Translated and edited articles for the school magazine in both Chinese and Korean.
 
     Projects:
-      - name: Departmental Official Website Development
-        summary: Full-stack Developer
-        start_date: 2026-04
-        end_date: Present
+      - name: "SO-101: Putting Earbuds Back in the Case"
+        summary: Real-robot imitation learning on a low-cost 6-DoF arm
+        start_date: 2026
+        end_date: 2026
         highlights:
-          - Architected a high-performance website using Next.js/React, implementing CRUD features and vector-based search capabilities.
-          - Managed CI/CD deployment via PM2, ensuring service stability and operational scalability.
+          - Collected 83 teleoperated demos, cleaned them (trimming, glitch-frame repair, pause capping) and compared ACT, SmolVLA, Diffusion Policy and π0.5 over 160 real-robot rollouts; best ACT reached 7/20 grasps and 4/20 placements.
+          - Raised live ACT control on Apple Silicon from 11–18 Hz to 29.6 Hz.
+
+      - name: SO-101 Snack Feeding with ACT
+        summary: Autonomous grasp-and-feed policy deployed in the RIO framework
+        start_date: 2026
+        end_date: 2026
+        highlights:
+          - Added SO-101 support, a macOS recording node and an ACT policy wrapper with safety limits to RIO; the arm completes grasp → feed → return in about 15 s.
+
+      - name: Transparent-Audit — LLM-Based Receipt Audit System
+        summary: Led a 4-person team
+        start_date: 2026
+        end_date: 2026
+        highlights:
+          - PaddleOCR extraction → RAG retrieval over a policy corpus (ChromaDB) → LLM compliance reasoning, served through FastAPI and Docker; 86% end-to-end audit accuracy on OCR-parsed input.
+
+      - name: Departmental Official Website — Hybrid Search and Content Backend
+        summary: Next.js frontend, Node.js/MySQL backend
+        start_date: 2025
+        end_date: 2026
+        highlights:
+          - Built a bilingual (KO/EN) hybrid search engine fusing on-device multilingual-e5 embeddings with MySQL ngram FULLTEXT search via Reciprocal Rank Fusion, fed by a Puppeteer crawler indexing rendered SPA routes.
 
     Awards:
       - title: 1st Place, YBIGTA 26-1 Conference Project
@@ -93,7 +134,7 @@ cv:
         summary: Awarded at the 5-university coalition hackathon (Seoul National University, Korea University, Yonsei University, Sungkyunkwan University, Hanyang University).
 
       - title: Yonsei University Merit-Based Scholarship
-        date: 2023-2025
+        date: 2023, 2025
         awarder: Yonsei University
         summary: Merit-based academic tuition scholarship.
 
@@ -112,13 +153,13 @@ cv:
         keywords: Python, JavaScript, TypeScript, Bash
 
       - name: Deep Learning & ML
-        keywords: PyTorch, YOLO, Diffusion Models, RAG, ONNX
+        keywords: PyTorch, YOLO, Diffusion Models, RAG, ONNX, LeRobot (ACT, SmolVLA, π0.5), MCP
 
       - name: MLOps & Deployment
         keywords: FastAPI, Next.js, React, Vercel, Docker, Kubernetes, AWS, Git/GitHub, Linux
 
       - name: Robotics
-        keywords: ROS, Gazebo, Soft Actor-Critic (SAC)
+        keywords: ROS2, Gazebo, MuJoCo, Jetson, Soft Actor-Critic (SAC), SO-101
 
       - name: Data Science & Computer Vision
         keywords: OpenCV, Pandas, NumPy
@@ -128,10 +169,10 @@ cv:
         summary: Native speaker
 
       - name: Korean
-        summary: TOPIK Level 5
+        summary: TOPIK Level 5 (2024)
 
       - name: English
-        summary: IELTS Band 6.5
+        summary: IELTS Band 6.5 (2021)
 
     Interests:
       - name: Deep Learning

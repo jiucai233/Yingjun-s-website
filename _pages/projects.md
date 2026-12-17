@@ -5,7 +5,7 @@ permalink: /projects/
 description: Projects in AI, data science, and web development.
 nav: true
 nav_order: 3
-display_categories: [work, research]
+display_categories: [robot-learning, cv, other]
 horizontal: false
 ---
 
