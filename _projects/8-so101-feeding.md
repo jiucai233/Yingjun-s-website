@@ -5,8 +5,8 @@ description: An SO-101 arm picks up a snack and brings it to a seated person's m
 category: robot-learning
 importance: 2
 short_title: "SO-101 · Snack Feeding"
-stat: "~15 s"
-stat_label: "per feed"
+stat: "17/27"
+stat_label: "feeds"
 tags: ["ACT", "LeRobot", "RIO"]
 preview: "assets/video/so101-feeding-preview.mp4"
 cover_pos: "60% 40%"
