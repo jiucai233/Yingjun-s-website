@@ -17,7 +17,7 @@ cv:
         location: Seoul, South Korea
         url: https://www.yonsei.ac.kr
         area: Applied Information Engineering
-        studyType: B.E. in Applied Information Engineering (GPA 3.83/4.3, 96.0/100)
+        studyType: B.E. in Applied Information Engineering (GPA 3.9/4.3)
         start_date: 2022-09
         end_date: 2027-08
 
@@ -117,7 +117,8 @@ cv:
           - PaddleOCR extraction → RAG retrieval over a policy corpus (ChromaDB) → LLM compliance reasoning, served through FastAPI and Docker; 86% end-to-end audit accuracy on OCR-parsed input.
 
       - name: Departmental Official Website — Hybrid Search and Content Backend
-        summary: Next.js frontend, Node.js/MySQL backend
+        summary: Next.js frontend, Node.js/MySQL backend (live at aie.yonsei.ac.kr)
+        url: https://aie.yonsei.ac.kr
         start_date: 2025
         end_date: 2026
         highlights:
