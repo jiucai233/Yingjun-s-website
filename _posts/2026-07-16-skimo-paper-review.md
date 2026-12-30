@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Paper Review: SkiMo — Skip-Frame Model-Based RL for Generalizable Robotic Manipulation"
+title: "Paper Review: SkiMo — Skill-based Model-based Reinforcement Learning"
 date: 2026-07-16
 tags: [paper-review, RL, robotics, English]
 description: A review of SkiMo's skill-based model-based RL — skill extraction (VAE), skill dynamics, skill prior, and downstream planning with CEM and TD-MPC.
