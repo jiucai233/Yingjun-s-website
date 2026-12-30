@@ -4,7 +4,7 @@ cv:
   email: jiucai@yonsei.ac.kr
   location: Seoul, South Korea
   image: prof_pic.jpg
-  summary: Undergraduate researcher in robot learning at Yonsei University. Trains and deploys manipulation policies on real robots, with imitation learning on SO-101 arms (ACT, π0.5, SmolVLA) and sim-to-real RL on a Jetson-based car. Also ships production ML systems, including an MCP server that lets ChatGPT and Claude use a live expert-network service. Works in Korean, English and Chinese.
+  summary: Undergraduate researcher in robot learning and computer vision at Yonsei University. Trains and deploys manipulation policies on real robots, with imitation learning on SO-101 arms (ACT, π0.5, SmolVLA) and sim-to-real RL on a Jetson-based car. Also ships production ML systems, including an MCP server that lets ChatGPT and Claude use a live expert-network service. Works in Korean, English and Chinese.
 
   social_networks:
     - network: GitHub
@@ -176,8 +176,6 @@ cv:
         summary: IELTS Band 6.5 (2021)
 
     Interests:
-      - name: Deep Learning
-      - name: Natural Language Processing
-      - name: Generative AI
-      - name: Medical Imaging
-      - name: Robotics
+      - name: Robot Learning
+      - name: Imitation Learning
+      - name: Computer Vision
